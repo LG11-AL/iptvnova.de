@@ -1,0 +1,17 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+.env.*
+!.env.example
+.dev.vars*
+.wrangler/
+tmp/
+*.zip
+node_modules/
+docs/contact-redirect-backup/
+cloudflare-contact/
+scripts/update-welt-contact.mjs
+scripts/verify-contact-live.mjs
+scripts/test-contact.mjs

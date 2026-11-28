@@ -1,0 +1,80 @@
+import { SEO_BY_PATH } from '../config/seo-pages.js';
+import { DURATIONS, FAQ, PRICES } from '../config/site.js';
+import { PAGE_FAQS } from '../config/page-faqs.js';
+export const ORIGIN = 'https://iptvnova.de';
+const GUIDE_TITLES = {
+  'was-ist-iptv': 'Was ist IPTV? Bedeutung & Voraussetzungen',
+  'iptv-anbieter-vergleichen': 'IPTV-Anbieter vergleichen: Worauf achten?',
+  'iptv-kaufen': 'IPTV kaufen: Checkliste vor der Bestellung',
+  'iptv-kosten': 'IPTV-Kosten berechnen: Abo, App & Hardware',
+  'iptv-test-checkliste': 'IPTV-Test: Checkliste für Bild, Ton & Geräte',
+  'iptv-einrichten': 'IPTV einrichten: Schritt für Schritt',
+  'iptv-player': 'IPTV-Player & Apps: Auswahlhilfe',
+  'iptv-smart-tv': 'IPTV auf Smart TV: Apps & Einrichtung',
+  'iptv-fire-tv-stick': 'IPTV auf Fire TV Stick einrichten',
+  'iptv-android-tv': 'IPTV auf Android TV & Google TV einrichten',
+  'iptv-apple-tv-iphone': 'IPTV auf Apple TV, iPhone & iPad',
+  'iptv-pc-vlc': 'IPTV am PC & Mac mit VLC prüfen',
+  'iptv-box': 'IPTV-Box & Receiver: Kaufcheckliste',
+  'iptv-m3u-playlist': 'IPTV-M3U-Playlist: Import & Fehlerprüfung',
+  'iptv-epg': 'IPTV-EPG einrichten & Fehler beheben',
+  'iptv-aufnahme-catch-up': 'IPTV aufnehmen: Aufnahme, Catch-up & VOD',
+  'iptv-internetgeschwindigkeit': 'IPTV: Welche Internetgeschwindigkeit?',
+  'iptv-ruckelt': 'IPTV ruckelt oder lädt nicht: Fehlerhilfe',
+  'iptv-4k': 'IPTV in 4K: Voraussetzungen & Bildqualität',
+  'iptv-sender-sprachen': 'IPTV-Sender & Sprachen: Umfang prüfen',
+  'iptv-sport': 'IPTV & Live-Sport: Empfang und Umfang prüfen',
+};
+export function metadata(path) {
+  const guide = SEO_BY_PATH[path];
+  const plan = DURATIONS.find(d => path === `/plan/${d.slug}`);
+  const base = {
+    '/': ['IPTV Deutschland: Tarife, Test & Einrichtung | IPTV Nova', 'IPTV Nova für Deutschland: Vergleiche Laufzeiten und Geräteoptionen, frage einen Test an und finde Anleitungen für Apps, Playlists und Einrichtung.'],
+    '/preise': ['IPTV-Abo: Preise & Geräteoptionen | IPTV Nova', 'Vergleiche IPTV-Nova-Preise für 1, 3, 6 oder 12 Monate und bis zu fünf Geräte. Wähle die passende Laufzeit und öffne die zugehörige Bestellanfrage.'],
+    '/testen': ['IPTV kostenlos testen: Testzugang anfragen | IPTV Nova', 'Frage deinen kostenlosen IPTV-Test bei Nova an. Prüfe Bild, Ton und Bedienung auf deinem Gerät, bevor du dich für eine Laufzeit entscheidest.'],
+    '/ratgeber': ['IPTV-Ratgeber: Geräte, Apps & Einrichtung | IPTV Nova', 'IPTV verständlich erklärt: Angebote vergleichen, Geräte vorbereiten, Playlists einrichten und Fehler eingrenzen. Finde die passende Anleitung.'],
+  }[path];
+  const legalTitle = {'/impressum':'Impressum','/datenschutz':'Datenschutzerklärung','/agb':'Allgemeine Geschäftsbedingungen','/widerruf':'Widerrufsbelehrung'}[path];
+  const title = guide ? `${GUIDE_TITLES[path.split('/').pop()] || guide.title} | IPTV Nova` : base?.[0] || (plan ? `${plan.name} IPTV bestellen | IPTV Nova` : legalTitle ? `${legalTitle} – IPTV Nova` : 'Seite nicht gefunden – IPTV Nova');
+  const legalDescriptions = {
+    '/impressum':'Impressum von IPTV Nova: vorgesehene Angaben zu Betreiber, Kontakt und Verantwortlichkeit. Diese Informationsseite wird derzeit vervollständigt.',
+    '/datenschutz':'Datenschutzhinweise von IPTV Nova zu Website, Kontakt und Anfragen. Die Angaben zur verantwortlichen Stelle und Datenverarbeitung werden vervollständigt.',
+    '/agb':'Allgemeine Geschäftsbedingungen von IPTV Nova: Übersicht der vorgesehenen Vertragsinformationen. Die Bedingungen werden derzeit vervollständigt.',
+    '/widerruf':'Informationen zum Widerruf bei IPTV Nova. Die Angaben zu Verfahren, Ansprechpartner und Bedingungen werden derzeit vervollständigt.',
+  };
+  const description = guide?.description || base?.[1] || (plan ? `Wähle die Geräteanzahl für dein IPTV-Nova-Paket mit ${plan.name} Laufzeit und sende deine Bestellanfrage. Preis und Paket werden vor dem Absenden angezeigt.` : legalDescriptions[path] || 'Diese Seite wurde nicht gefunden. Über die Startseite, die IPTV-Tarife oder den Ratgeber findest du passende Informationen und Kontaktmöglichkeiten.');
+  return { title, description, canonical: ORIGIN + path, indexable: !!guide || !!base, guide };
+}
+export function structuredData(path) {
+  const m = metadata(path), g = m.guide;
+  const graph = [
+    { '@type':'Organization', '@id':ORIGIN+'/#org', name:'IPTV Nova', url:ORIGIN+'/', logo:ORIGIN+'/favicon.svg' },
+    { '@type':'WebSite', '@id':ORIGIN+'/#website', name:'IPTV Nova', url:ORIGIN+'/', inLanguage:'de-DE', publisher:{'@id':ORIGIN+'/#org'} },
+  ];
+  if(m.indexable) graph.push({'@type':path==='/ratgeber'?'CollectionPage':'WebPage','@id':m.canonical+'#webpage',url:m.canonical,name:m.title,description:m.description,inLanguage:'de-DE',isPartOf:{'@id':ORIGIN+'/#website'},publisher:{'@id':ORIGIN+'/#org'},...(path!=='/'?{breadcrumb:{'@id':m.canonical+'#breadcrumb'}}:{}),...(g?.sources?.length?{citation:g.sources.map(s=>s.url)}:{})});
+  if (path !== '/' && m.indexable) graph.push({ '@type':'BreadcrumbList', '@id':m.canonical+'#breadcrumb', itemListElement: [
+    { '@type':'ListItem', position:1, name:'Startseite', item:ORIGIN+'/' },
+    ...(g ? [{ '@type':'ListItem', position:2, name:'Ratgeber', item:ORIGIN+'/ratgeber' }] : []),
+    { '@type':'ListItem', position:g ? 3 : 2, name:g?.title || ({'/preise':'Preise','/testen':'Kostenlos testen','/ratgeber':'Ratgeber'}[path]), item:m.canonical },
+  ] });
+  const faqs = g?.faq || PAGE_FAQS[path] || (path === '/' ? FAQ.filter(f => !f.a.includes('PLATZHALTER')) : []);
+  if (faqs.length) graph.push({ '@type':'FAQPage', '@id':m.canonical+'#faq-schema', mainEntity:faqs.map(f => ({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}})) });
+  if(path==='/preise') graph.push({'@type':'Service','@id':ORIGIN+'/preise#service',name:'IPTV-Nova-Abonnement',serviceType:'IPTV-Abonnement',url:m.canonical,provider:{'@id':ORIGIN+'/#org'},hasOfferCatalog:{'@type':'OfferCatalog',name:'Laufzeiten und Geräteoptionen',itemListElement:Object.entries(PRICES).flatMap(([devices,prices])=>DURATIONS.map(d=>({'@type':'Offer',name:`${d.name}, ${devices} ${devices==='1'?'Gerät':'Geräte'}`,price:prices[d.months],priceCurrency:'EUR',url:ORIGIN+`/plan/${d.slug}?geraete=${devices}`,itemOffered:{'@type':'Service',name:`IPTV Nova: ${d.name}, ${devices} ${devices==='1'?'Gerät':'Geräte'}`}})))}});
+  return {'@context':'https://schema.org','@graph':graph};
+}
+export function updateHead(path) {
+  const m = metadata(path);
+  document.title = m.title;
+  const set = (selector, attr, value) => { const el = document.querySelector(selector); if(el) el.setAttribute(attr,value); };
+  set('meta[name="description"]','content',m.description);
+  set('link[rel="canonical"]','href',m.canonical);
+  set('meta[name="robots"]','content',m.indexable ? 'index, follow' : 'noindex, follow');
+  for(const prefix of ['og','twitter']) {
+    set(`meta[${prefix === 'og' ? 'property' : 'name'}="${prefix}:title"]`,'content',m.title);
+    set(`meta[${prefix === 'og' ? 'property' : 'name'}="${prefix}:description"]`,'content',m.description);
+  }
+  set('meta[property="og:url"]','content',m.canonical);
+  let script = document.querySelector('script[type="application/ld+json"]');
+  if(!script) { script = document.createElement('script'); script.type='application/ld+json'; document.head.append(script); }
+  script.textContent = JSON.stringify(structuredData(path));
+}
