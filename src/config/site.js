@@ -245,7 +245,7 @@ export const HIGHLIGHTS = {
 
   /** Statistik-Panel (4 Spalten) */
   stats: [
-    { value: '5', label: 'Laufzeiten zur Auswahl', verified: true },
+    { value: '4', label: 'Laufzeiten zur Auswahl', verified: true },
     { value: '1–5', label: 'Geräteoptionen', verified: true },
     { value: 'Online', label: 'Testzugang anfragen', verified: true },
     { value: 'WhatsApp', label: 'Direkter Kontakt', verified: true },
