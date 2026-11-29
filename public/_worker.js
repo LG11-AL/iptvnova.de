@@ -68,7 +68,7 @@ async function createTrexDemo(env, { name, email, phone }) {
     type: 'm3u',
     sub: CONFIG.trexDemoSub,
     pack: CONFIG.trexPackageId,
-    notes, // die API-Antwort nutzt "notes" (der in der Doku genannte Parameter "note" wird ignoriert)
+    note: notes,
     country: CONFIG.trexCountry,
     api_key: key,
   }).toString();
