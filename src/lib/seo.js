@@ -24,6 +24,17 @@ const GUIDE_TITLES = {
   'iptv-4k': 'IPTV in 4K: Voraussetzungen & Bildqualität',
   'iptv-sender-sprachen': 'IPTV-Sender & Sprachen: Umfang prüfen',
   'iptv-sport': 'IPTV & Live-Sport: Empfang und Umfang prüfen',
+  'iptv-gratis-testen': 'IPTV kostenlos testen: Testline & Trial',
+  'iptv-abo': 'IPTV-Abo: Laufzeiten, Geräte & Verlängerung',
+  'iptv-deutschland': 'IPTV Deutschland: Sender & Nutzung',
+  'smart-iptv-app': 'Smart IPTV: App für Samsung & LG einrichten',
+  'iptv-samsung': 'IPTV auf Samsung Smart TV (Tizen)',
+  'iptv-lg': 'IPTV auf LG Smart TV (webOS)',
+  'stbemu-pro': 'STBEmu Pro: Stalker-Portal einrichten',
+  'iptv-sky': 'Sky Q IPTV-Box: Einrichtung & Alternativen',
+  'crystal-iptv': 'Crystal IPTV: Player einrichten',
+  'iptv-line': 'IPTV-Line: Was ist eine Zugangslinie?',
+  'plex-iptv': 'Plex und IPTV: Live-TV & M3U einbinden',
 };
 export function metadata(path) {
   const guide = SEO_BY_PATH[path];
