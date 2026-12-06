@@ -14,7 +14,7 @@ try {
     document = document.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escape(meta.title)}</title>`)
       .replace(/<link rel="canonical"[^>]*>/, () => `<link rel="canonical" href="${escape(meta.canonical)}" />`)
       .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`);
-    const tags = { description: meta.description, robots: meta.indexable ? 'index, follow' : 'noindex, follow', 'og:title': meta.title, 'og:description': meta.description, 'og:url': meta.canonical, 'twitter:title': meta.title, 'twitter:description': meta.description };
+    const tags = { description: meta.description, robots: meta.indexable ? 'index, follow' : 'noindex, follow', 'og:type': meta.ogType, 'og:title': meta.title, 'og:description': meta.description, 'og:url': meta.canonical, 'twitter:title': meta.title, 'twitter:description': meta.description };
     for (const [key, value] of Object.entries(tags)) {
       document = document.replace(new RegExp(`<meta\\s+(?:name|property)="${key}"[^>]*>`, 'g'), () => `<meta ${key.startsWith('og:') ? 'property' : 'name'}="${key}" content="${escape(value)}" />`);
     }

@@ -60,7 +60,8 @@ export function metadata(path) {
     '/widerruf':'Informationen zum Widerruf bei IPTV Nova. Die Angaben zu Verfahren, Ansprechpartner und Bedingungen werden derzeit vervollständigt.',
   };
   const description = guide?.description || base?.[1] || (plan ? `Wähle die Geräteanzahl für dein IPTV-Nova-Paket mit ${plan.name} Laufzeit und sende deine Bestellanfrage. Preis und Paket werden vor dem Absenden angezeigt.` : legalDescriptions[path] || 'Diese Seite wurde nicht gefunden. Über die Startseite, die IPTV-Tarife oder den Ratgeber findest du passende Informationen und Kontaktmöglichkeiten.');
-  return { title, description, canonical: ORIGIN + path, indexable: !!guide || !!base, guide };
+  const ogType = guide ? 'article' : 'website';
+  return { title, description, canonical: ORIGIN + path, indexable: !!guide || !!base, guide, ogType };
 }
 export function structuredData(path) {
   const m = metadata(path), g = m.guide;
@@ -91,6 +92,7 @@ export function updateHead(path) {
     set(`meta[${prefix === 'og' ? 'property' : 'name'}="${prefix}:description"]`,'content',m.description);
   }
   set('meta[property="og:url"]','content',m.canonical);
+  set('meta[property="og:type"]','content',m.ogType);
   let script = document.querySelector('script[type="application/ld+json"]');
   if(!script) { script = document.createElement('script'); script.type='application/ld+json'; document.head.append(script); }
   script.textContent = JSON.stringify(structuredData(path));
