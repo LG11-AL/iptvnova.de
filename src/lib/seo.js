@@ -69,7 +69,7 @@ export function structuredData(path) {
     { '@type':'Organization', '@id':ORIGIN+'/#org', name:'IPTV Nova', url:ORIGIN+'/', logo:ORIGIN+'/favicon.svg' },
     { '@type':'WebSite', '@id':ORIGIN+'/#website', name:'IPTV Nova', url:ORIGIN+'/', inLanguage:'de-DE', publisher:{'@id':ORIGIN+'/#org'} },
   ];
-  if(m.indexable) graph.push({'@type':path==='/ratgeber'?'CollectionPage':'WebPage','@id':m.canonical+'#webpage',url:m.canonical,name:m.title,description:m.description,inLanguage:'de-DE',isPartOf:{'@id':ORIGIN+'/#website'},publisher:{'@id':ORIGIN+'/#org'},...(path!=='/'?{breadcrumb:{'@id':m.canonical+'#breadcrumb'}}:{}),...(g?.sources?.length?{citation:g.sources.map(s=>s.url)}:{})});
+  if(m.indexable){const pageType=g?'Article':path==='/ratgeber'?'CollectionPage':'WebPage';const dateModified=new Date().toISOString().split('T')[0];graph.push({'@type':pageType,'@id':m.canonical+(g?'#article':'#webpage'),url:m.canonical,name:m.title,...(g?{headline:m.title.replace(/\s*\|\s*IPTV Nova$/,''),author:{'@id':ORIGIN+'/#org'},datePublished:'2026-11-01',dateModified}:{}),description:m.description,inLanguage:'de-DE',isPartOf:{'@id':ORIGIN+'/#website'},publisher:{'@id':ORIGIN+'/#org'},...(path!=='/'?{breadcrumb:{'@id':m.canonical+'#breadcrumb'}}:{}),...(g?.sources?.length?{citation:g.sources.map(s=>s.url)}:{})});}
   if (path !== '/' && m.indexable) graph.push({ '@type':'BreadcrumbList', '@id':m.canonical+'#breadcrumb', itemListElement: [
     { '@type':'ListItem', position:1, name:'Startseite', item:ORIGIN+'/' },
     ...(g ? [{ '@type':'ListItem', position:2, name:'Ratgeber', item:ORIGIN+'/ratgeber' }] : []),
