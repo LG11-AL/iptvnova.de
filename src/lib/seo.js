@@ -35,6 +35,12 @@ const GUIDE_TITLES = {
   'crystal-iptv': 'Crystal IPTV: Player einrichten',
   'iptv-line': 'IPTV-Line: Was ist eine Zugangslinie?',
   'plex-iptv': 'Plex und IPTV: Live-TV & M3U einbinden',
+  'cloudstream': 'CloudStream: Android-App für IPTV & Streaming',
+  'iptv-extreme-player': 'IPTV Extreme Player: Android einrichten',
+  'gse-iptv': 'GSE IPTV Player: iOS, iPad & Android',
+  'implayer': 'iMPlayer: IPTV auf Apple TV & iPhone',
+  'perfect-player-iptv': 'Perfect Player IPTV: Android einrichten',
+  'formuler-box': 'Formuler Z8 Pro & Z10 Pro: Einrichtung',
 };
 export function metadata(path) {
   const guide = SEO_BY_PATH[path];
