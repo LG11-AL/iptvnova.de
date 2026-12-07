@@ -1,4 +1,5 @@
 import { EXPANSION } from './seo-expansion.js';
+import { CITIES } from './seo-cities.js';
 import { enrichGuides } from './seo-enrichment.js';
 import { deepenGuides } from './seo-depth.js';
 // One editorial page per distinct intent. Sources and keyword ownership are documented in docs/seo/.
@@ -156,6 +157,7 @@ export const SEO_PAGES = [
     ], [['Sind Sky oder andere Sportpakete automatisch enthalten?', 'Nein. Prüfe das konkrete Angebot und die regionale Verfügbarkeit. Ein allgemeiner IPTV-Zugang ist keine pauschale Zusage für bestimmte Sportrechte.'], ['Warum ist der Stream später als eine Live-Meldung?', 'Verarbeitung, Übertragung und Pufferung können Verzögerungen verursachen. Unterschiedliche Empfangswege müssen nicht zeitgleich sein.']], ['iptv-sender-sprachen', 'iptv-4k', 'iptv-ruckelt'], 'Angebot auswählen'),
 ];
 SEO_PAGES.push(...EXPANSION);
+SEO_PAGES.push(...CITIES);
 enrichGuides(SEO_PAGES);
 deepenGuides(SEO_PAGES);
 export const SEO_BY_PATH = Object.fromEntries(SEO_PAGES.map(page => [page.path, page]));
