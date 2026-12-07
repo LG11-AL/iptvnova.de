@@ -43,6 +43,7 @@
 }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 12px);
   -webkit-text-size-adjust: 100%;
@@ -618,10 +619,11 @@ code {
   }
 }
 .hero h1 {
-  font-size: clamp(2.4rem, 4.6vw, 3.9rem);
+  font-size: clamp(1.5rem, 5.5vw, 3.9rem);
   letter-spacing: -0.035em;
   margin-bottom: 22px;
   text-shadow: 0 2px 24px rgba(7, 5, 15, 0.6);
+  overflow-wrap: break-word;
 }
 .hero .lead {
   color: #d3cde2;
@@ -728,6 +730,9 @@ code {
 @media (max-width: 520px) {
   .hero-actions .btn {
     width: 100%;
+  }
+  .hero h1 .accent {
+    white-space: normal;
   }
 }
 
