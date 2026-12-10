@@ -1,5 +1,7 @@
 import { EXPANSION } from './seo-expansion.js';
 import { CITIES } from './seo-cities.js';
+import { CITIES_MAJOR } from './seo-cities-major.js';
+import { METRO } from './seo-metro.js';
 import { enrichGuides } from './seo-enrichment.js';
 import { deepenGuides } from './seo-depth.js';
 // One editorial page per distinct intent. Sources and keyword ownership are documented in docs/seo/.
@@ -158,6 +160,8 @@ export const SEO_PAGES = [
 ];
 SEO_PAGES.push(...EXPANSION);
 SEO_PAGES.push(...CITIES);
+SEO_PAGES.push(...CITIES_MAJOR);
+SEO_PAGES.push(...METRO);
 enrichGuides(SEO_PAGES);
 deepenGuides(SEO_PAGES);
 export const SEO_BY_PATH = Object.fromEntries(SEO_PAGES.map(page => [page.path, page]));
